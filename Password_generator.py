@@ -1,9 +1,17 @@
-import random
+"""Generate a password locally using the operating system's randomness."""
+
+import secrets
 import string
 
-def generate_password(length=12):
-    chars = string.ascii_letters + string.digits + string.punctuation
-    password = ''.join(random.choice(chars) for _ in range(length))
-    return password
+ALPHABET = string.ascii_letters + string.digits + string.punctuation
 
-print("🔐 Your new password is:", generate_password(12))
+
+def generate_password(length: int = 12) -> str:
+    """Return a password of the requested length."""
+    if type(length) is not int or length < 1:
+        raise ValueError("Length must be a positive integer")
+    return "".join(secrets.choice(ALPHABET) for _ in range(length))
+
+
+if __name__ == "__main__":
+    print(generate_password())
